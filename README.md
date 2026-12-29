@@ -17,7 +17,7 @@ event model, and database model.
 | `money` | Currency amounts as integer minor units (cents), not floats — avoids rounding error across sums/refunds/discounts |
 | `period` | Timezone-aware reporting period math (daily/weekly/monthly/quarterly, today/yesterday/month-to-date/etc.) |
 | `redpanda` | Producer/consumer wrapper over franz-go: tenant-keyed publish, trace-context propagation via headers |
-| `db` | Postgres connection pooling + a minimal migration runner (each service owns its own `migrations/` directory and calls this) |
+| `db` | Postgres connection pooling + a minimal migration runner (each service owns its own `migrations/` directory and calls this). Services sharing a database record applied versions in their own table with `MigrateTable`/`RollbackTable` (e.g. `shop_ingestor_schema_migrations`); runs are serialized by an advisory lock |
 | `otelx` | One shared OpenTelemetry bootstrap (traces + metrics via OTLP/gRPC) |
 | `logging` | Structured (JSON) logging with automatic trace/span ID correlation, plus header redaction helpers |
 | `config` | Environment variable loading that fails fast, reporting every missing/invalid variable at once |
