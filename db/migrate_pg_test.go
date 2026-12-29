@@ -19,7 +19,7 @@ func testPool(t *testing.T) *pgxpool.Pool {
 	}
 	port := uint32(l.Addr().(*net.TCPAddr).Port)
 	_ = l.Close()
-	pg := embeddedpostgres.NewDatabase(embeddedpostgres.DefaultConfig().Port(port).
+	pg := embeddedpostgres.NewDatabase(embeddedpostgres.DefaultConfig().Version(embeddedpostgres.V16).Port(port).
 		RuntimePath(t.TempDir()).DataPath(t.TempDir()).Logger(nil))
 	if err := pg.Start(); err != nil {
 		t.Fatalf("start postgres: %v", err)
